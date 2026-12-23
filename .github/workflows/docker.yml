@@ -1,0 +1,70 @@
+name: Docker
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: docker-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-images:
+    name: Build API, worker, and web images
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build API image (includes worker)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/Dockerfile.api
+          push: false
+          load: true
+          tags: kid-shorts-api:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build web image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/Dockerfile.web
+          push: false
+          load: true
+          tags: kid-shorts-web:ci
+          build-args: |
+            NEXT_PUBLIC_API_URL=http://localhost:5000/api/v1
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Verify ffmpeg in API image
+        run: |
+          docker run --rm kid-shorts-api:ci ffmpeg -version | head -1
+          docker run --rm kid-shorts-api:ci ffprobe -version | head -1
+
+      - name: Smoke-test API health
+        run: |
+          docker run -d --name kid-shorts-api-ci -p 15000:5000 -e API_PORT=5000 kid-shorts-api:ci
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:15000/api/v1/health; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs kid-shorts-api-ci
+          exit 1
+
+      - name: Stop API container
+        if: always()
+        run: docker rm -f kid-shorts-api-ci 2>/dev/null || true

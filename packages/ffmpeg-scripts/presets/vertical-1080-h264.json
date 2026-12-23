@@ -1,0 +1,16 @@
+{
+  "id": "vertical-1080-h264",
+  "description": "MVP Shorts master — 1080x1920 H.264/AAC",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "videoCodec": "libx264",
+  "videoProfile": "high",
+  "pixFmt": "yuv420p",
+  "crf": 23,
+  "audioCodec": "aac",
+  "audioBitrateKbps": 192,
+  "minDurationMs": 30000,
+  "maxDurationMs": 60000,
+  "scaleCropFilter": "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920"
+}

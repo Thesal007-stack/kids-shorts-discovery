@@ -1,0 +1,2 @@
+Skill instructions are provided for use with Cursor Agent Skills in this project.
+Retain this file when redistributing the skill directory.

@@ -1,0 +1,60 @@
+# ARCHITECTURE.md §9 — API + worker image (same build; worker CMD in compose)
+# - API: REST at /api/v1
+# - Worker: BullMQ processors under apps/api/src/workers (FFmpeg on PATH)
+FROM node:20-bookworm-slim AS build
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+RUN npm install -g pnpm@9.15.0
+
+WORKDIR /app
+
+# pnpm workspace manifests (all packages required for lockfile install)
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
+COPY packages/shared/package.json packages/shared/
+COPY packages/db/package.json packages/db/
+COPY packages/ffmpeg-scripts/package.json packages/ffmpeg-scripts/
+COPY apps/api/package.json apps/api/
+COPY apps/web/package.json apps/web/
+
+RUN pnpm install --frozen-lockfile
+
+COPY packages/shared packages/shared
+COPY packages/db packages/db
+COPY packages/ffmpeg-scripts packages/ffmpeg-scripts
+COPY apps/api apps/api
+
+RUN pnpm --filter @kid-shorts/shared build \
+  && pnpm --filter @kid-shorts/db build \
+  && pnpm --filter @kid-shorts/api build
+
+FROM node:20-bookworm-slim AS runner
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends ffmpeg ca-certificates \
+  && rm -rf /var/lib/apt/lists/* \
+  && ffmpeg -version >/dev/null \
+  && ffprobe -version >/dev/null
+
+WORKDIR /app
+
+ENV NODE_ENV=production
+
+COPY --from=build /app/node_modules ./node_modules
+COPY --from=build /app/package.json ./package.json
+COPY --from=build /app/pnpm-workspace.yaml ./pnpm-workspace.yaml
+COPY --from=build /app/tsconfig.base.json ./tsconfig.base.json
+COPY --from=build /app/packages/shared ./packages/shared
+COPY --from=build /app/packages/db ./packages/db
+COPY --from=build /app/packages/ffmpeg-scripts ./packages/ffmpeg-scripts
+COPY --from=build /app/apps/api/package.json ./apps/api/package.json
+COPY --from=build /app/apps/api/dist ./apps/api/dist
+
+WORKDIR /app/apps/api
+
+EXPOSE 5000
+
+# Override in compose for worker: node dist/worker.js
+CMD ["node", "dist/main.js"]
