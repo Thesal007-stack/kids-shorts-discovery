@@ -1,0 +1,24 @@
+# Use when quay.io is blocked (401) or MinIO pulls fail:
+#   docker compose -f docker/docker-compose.yml -f docker/docker-compose.minio-fallback.yml up -d --build
+#
+# Official minio/minio and minio/mc were removed from Docker Hub in 2026; primary compose uses quay.io.
+
+name: kid-shorts
+
+services:
+  minio:
+    image: elestio/minio:latest
+
+  minio-init:
+    image: amazon/aws-cli:2.27.62
+    depends_on:
+      minio:
+        condition: service_started
+    environment:
+      AWS_ACCESS_KEY_ID: minio
+      AWS_SECRET_ACCESS_KEY: minio12345
+      AWS_DEFAULT_REGION: us-east-1
+    entrypoint: >
+      /bin/sh -c "until aws --endpoint-url http://minio:9000 s3api list-buckets >/dev/null 2>&1; do sleep 2; done;
+      aws --endpoint-url http://minio:9000 s3api create-bucket --bucket kid-shorts 2>/dev/null || true;
+      exit 0"

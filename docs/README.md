@@ -17,5 +17,6 @@ All product and engineering specifications for Kids Shorts Discovery & Publishin
 
 | — | [CI.md](./CI.md) | GitHub Actions CI/CD |
 | — | [../docker/README.md](../docker/README.md) | Docker Compose stack |
+| — | [WSL.md](./WSL.md) | WSL2 Ubuntu: full stack or hybrid dev |
 
 Start with [TASKS.md](./TASKS.md) for implementation order.

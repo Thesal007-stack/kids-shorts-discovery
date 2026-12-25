@@ -1,16 +1,21 @@
-import { Controller, Get } from '@nestjs/common';
-import { ApiErrorCode } from '@kid-shorts/shared';
+import { Controller, Get, ServiceUnavailableException } from '@nestjs/common';
+import { Public } from '../auth/decorators/public.decorator';
+import { HealthService } from './health.service';
 
 @Controller()
 export class HealthController {
+  constructor(private readonly healthService: HealthService) {}
+
+  @Public()
   @Get('health')
-  health() {
-    return {
-      status: 'ok',
-      version: '0.1.0',
-      postgres: 'not_configured',
-      redis: 'not_configured',
-      sharedSmoke: ApiErrorCode.RenderNotReady,
-    };
+  async getHealth() {
+    const report = await this.healthService.check();
+    if (report.status !== 'ok') {
+      throw new ServiceUnavailableException({
+        message: 'One or more dependencies are unavailable',
+        ...report,
+      });
+    }
+    return report;
   }
 }

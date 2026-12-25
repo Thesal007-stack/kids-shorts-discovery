@@ -2,17 +2,33 @@
   "name": "@kid-shorts/db",
   "version": "0.1.0",
   "private": true,
-  "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
     }
   },
   "scripts": {
+    "prebuild": "pnpm --filter @kid-shorts/shared build",
     "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "migration:run": "node dist/run-migrations.js",
+    "seed": "node dist/seed.js"
+  },
+  "dependencies": {
+    "@kid-shorts/shared": "workspace:*",
+    "dotenv": "^16.4.7",
+    "bcrypt": "^5.1.1",
+    "pg": "^8.13.1",
+    "reflect-metadata": "^0.2.2",
+    "typeorm": "^0.3.20"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^5.0.2",
+    "@types/node": "^22.10.2"
   }
 }

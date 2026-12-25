@@ -1,3 +1,4 @@
+import './load-env';
 import { startWorkerProcess } from './workers/bootstrap';
 
 startWorkerProcess().catch((error: unknown) => {

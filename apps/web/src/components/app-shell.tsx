@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { HeaderUser } from './header-user';
 import { SidebarNav } from './sidebar-nav';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -17,10 +18,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="border-b border-mist bg-paper-raised/80 px-8 py-4 backdrop-blur-sm">
+        <header className="flex items-center justify-between gap-4 border-b border-mist bg-paper-raised/80 px-8 py-4 backdrop-blur-sm">
           <p className="text-[0.8125rem] text-ink-muted">
             Licensed footage only · human review before publish
           </p>
+          <HeaderUser />
         </header>
         <main className="flex-1 px-8 py-10">{children}</main>
       </div>
