@@ -22,7 +22,7 @@ Runs on **PRs** and **pushes** to `main`.
 
 - Builds `docker/Dockerfile.api` and `docker/Dockerfile.web` (with GHA cache)
 - Confirms **ffmpeg/ffprobe** in the API image
-- Starts API container and curls `/api/v1/health`
+- Smoke-tests API against job **Postgres** and **Redis** service containers (migrations + `/api/v1/health`)
 
 ## CD (`cd.yml`)
 

@@ -8,8 +8,11 @@
   "scripts": {
     "install:deps": "npx pnpm@9.15.0 install",
     "docker:up": "docker compose -f docker/docker-compose.yml up -d --build",
+    "docker:up:fallback": "docker compose -f docker/docker-compose.yml -f docker/docker-compose.minio-fallback.yml up -d --build",
     "docker:down": "docker compose -f docker/docker-compose.yml down",
+    "docker:down:fallback": "docker compose -f docker/docker-compose.yml -f docker/docker-compose.minio-fallback.yml down",
     "docker:infra": "docker compose -f docker/docker-compose.yml up -d postgres redis minio minio-init",
+    "docker:infra:fallback": "docker compose -f docker/docker-compose.yml -f docker/docker-compose.minio-fallback.yml up -d postgres redis minio minio-init",
     "build": "pnpm -r run build",
     "dev": "pnpm --parallel --filter @kid-shorts/web --filter @kid-shorts/api run dev",
     "dev:web": "pnpm --filter @kid-shorts/web run dev",

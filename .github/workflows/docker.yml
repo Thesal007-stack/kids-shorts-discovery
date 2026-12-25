@@ -21,6 +21,31 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: kid_shorts
+          POSTGRES_PASSWORD: kid_shorts
+          POSTGRES_DB: kid_shorts
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U kid_shorts -d kid_shorts"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -58,8 +83,20 @@ jobs:
           docker run --rm kid-shorts-api:ci ffprobe -version | head -1
 
       - name: Smoke-test API health
+        env:
+          DATABASE_URL: postgresql://kid_shorts:kid_shorts@host.docker.internal:5432/kid_shorts
+          REDIS_URL: redis://host.docker.internal:6379
+          SESSION_SECRET: ci-smoke-test-session-secret-min-32-chars
         run: |
-          docker run -d --name kid-shorts-api-ci -p 15000:5000 -e API_PORT=5000 kid-shorts-api:ci
+          docker run -d --name kid-shorts-api-ci -p 15000:5000 \
+            --add-host=host.docker.internal:host-gateway \
+            -e API_PORT=5000 \
+            -e KID_SHORTS_ENV=docker \
+            -e DATABASE_URL="${DATABASE_URL}" \
+            -e REDIS_URL="${REDIS_URL}" \
+            -e SESSION_SECRET="${SESSION_SECRET}" \
+            -e WEB_ORIGIN=http://localhost:4200 \
+            kid-shorts-api:ci
           for i in $(seq 1 30); do
             if curl -sf http://127.0.0.1:15000/api/v1/health; then
               exit 0
