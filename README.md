@@ -116,6 +116,8 @@ pnpm run dev
 
 Temporary health check: `GET http://localhost:5000/api/v1/health`
 
+**Local traces (optional):** with `OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318` in `.env`, start Jaeger with infra (`npm run docker:infra` or `npm run docker:infra:fallback` if MinIO pulls fail on quay.io), then open [http://localhost:16686](http://localhost:16686) and search service `kid-shorts-api` (or `kid-shorts-worker` for the worker).
+
 Dev login (after seed): `editor@kid-shorts.local` / `DevPassword123!` — see [packages/db/README.md](./packages/db/README.md).
 
 ### Quality
