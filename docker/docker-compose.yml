@@ -29,6 +29,14 @@ services:
       timeout: 3s
       retries: 10
 
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    ports:
+      - '4318:4318'
+      - '16686:16686'
+    environment:
+      COLLECTOR_OTLP_ENABLED: 'true'
+
   minio:
     # minio/minio was removed from Docker Hub — use MinIO's quay.io registry (same tags).
     image: quay.io/minio/minio:RELEASE.2024-12-18T13-15-44Z

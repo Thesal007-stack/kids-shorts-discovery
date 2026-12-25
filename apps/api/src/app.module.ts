@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { SentryModule } from '@sentry/nestjs/setup';
 import { DatabaseModule } from './database/database.module';
 import { QueueModule } from './queue/queue.module';
 import { AssetsModule } from './modules/assets/assets.module';
@@ -14,6 +15,7 @@ import { UploadsModule } from './modules/uploads/uploads.module';
 
 @Module({
   imports: [
+    SentryModule.forRoot(),
     DatabaseModule,
     QueueModule,
     HealthModule,
