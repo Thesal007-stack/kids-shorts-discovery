@@ -27,9 +27,7 @@ export function RunDiscoveryDialog({ open, onClose }: RunDiscoveryDialogProps) {
   }
 
   function toggleRegion(code: string) {
-    setRegions((prev) =>
-      prev.includes(code) ? prev.filter((r) => r !== code) : [...prev, code],
-    );
+    setRegions((prev) => (prev.includes(code) ? prev.filter((r) => r !== code) : [...prev, code]));
   }
 
   async function handleSubmit(e: React.FormEvent) {

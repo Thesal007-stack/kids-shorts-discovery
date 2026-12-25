@@ -36,7 +36,7 @@ export function TopicList({ topics, onIgnored }: TopicListProps) {
   }
 
   return (
-  <>
+    <>
       <ul className="divide-y divide-mist rounded-lg border border-mist bg-paper-raised">
         {topics.map((topic) => (
           <li

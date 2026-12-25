@@ -23,11 +23,7 @@ export class YoutubeConfigError extends Error {
 }
 
 export function quotaExceededError(): YoutubeApiError {
-  return new YoutubeApiError(
-    'YouTube Data API quota exceeded',
-    403,
-    'quotaExceeded',
-  );
+  return new YoutubeApiError('YouTube Data API quota exceeded', 403, 'quotaExceeded');
 }
 
 export function mapYoutubeFailure(err: YoutubeApiError): {

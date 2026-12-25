@@ -22,9 +22,7 @@ export class DiscoveryQueueService implements OnModuleDestroy {
     });
   }
 
-  async enqueueRunRegionalDiscovery(
-    payload: RunRegionalDiscoveryJobPayload,
-  ): Promise<string> {
+  async enqueueRunRegionalDiscovery(payload: RunRegionalDiscoveryJobPayload): Promise<string> {
     const job = await this.queue.add(DiscoveryJob.RunRegionalDiscovery, payload, {
       attempts: 3,
       backoff: { type: 'exponential', delay: 5000 },

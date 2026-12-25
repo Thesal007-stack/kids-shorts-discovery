@@ -143,14 +143,14 @@ npm run docker:up
 npm run docker:infra
 ```
 
-| Service       | Host port                                                           | Notes                          |
-| ------------- | ------------------------------------------------------------------- | ------------------------------ |
+| Service       | Host port                                                           | Notes                              |
+| ------------- | ------------------------------------------------------------------- | ---------------------------------- |
 | web (Docker)  | [localhost:4201](http://localhost:4201)                             | Admin UI (4200 = local `pnpm dev`) |
-| api           | [localhost:5000/api/v1/health](http://localhost:5000/api/v1/health) | REST API                       |
-| postgres      | 5433 (→ container 5432)                                             | user/db/password: `kid_shorts` |
-| redis         | 6379                                                                |                                |
-| minio API     | 9000                                                                | S3-compatible                  |
-| minio console | [localhost:9001](http://localhost:9001)                             | login `minio` / `minio12345`   |
+| api           | [localhost:5000/api/v1/health](http://localhost:5000/api/v1/health) | REST API                           |
+| postgres      | 5433 (→ container 5432)                                             | user/db/password: `kid_shorts`     |
+| redis         | 6379                                                                |                                    |
+| minio API     | 9000                                                                | S3-compatible                      |
+| minio console | [localhost:9001](http://localhost:9001)                             | login `minio` / `minio12345`       |
 
 Stop containers: `npm run docker:down`
 

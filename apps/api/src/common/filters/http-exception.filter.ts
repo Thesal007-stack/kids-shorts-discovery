@@ -1,10 +1,4 @@
-import {
-  ArgumentsHost,
-  Catch,
-  ExceptionFilter,
-  HttpException,
-  HttpStatus,
-} from '@nestjs/common';
+import { ArgumentsHost, Catch, ExceptionFilter, HttpException, HttpStatus } from '@nestjs/common';
 import type { Response } from 'express';
 import type { AppErrorBody } from '../exceptions/app-http.exception';
 
@@ -51,9 +45,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
       message?: string | string[];
     };
 
-    const message = Array.isArray(body.message)
-      ? body.message.join('; ')
-      : (body.message ?? error);
+    const message = Array.isArray(body.message) ? body.message.join('; ') : (body.message ?? error);
 
     return {
       statusCode: status,

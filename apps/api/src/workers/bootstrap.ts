@@ -44,12 +44,7 @@ export async function startWorkerProcess(): Promise<void> {
     console.log('[worker] discovery job completed', job.id, job.data.discoveryRunId);
   });
   discoveryWorker.on('failed', (job, err) => {
-    console.error(
-      '[worker] discovery job failed',
-      job?.id,
-      job?.data?.discoveryRunId,
-      err.message,
-    );
+    console.error('[worker] discovery job failed', job?.id, job?.data?.discoveryRunId, err.message);
   });
 
   console.log('[worker] Listening on queue:', QueueName.Discovery);

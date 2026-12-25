@@ -19,11 +19,7 @@ const defaultFilters: TopicListParams = {
 };
 
 export default function DiscoverPage() {
-  return (
-    <AuthGate>
-      {() => <DiscoverContent />}
-    </AuthGate>
-  );
+  return <AuthGate>{() => <DiscoverContent />}</AuthGate>;
 }
 
 function DiscoverContent() {
@@ -171,7 +167,9 @@ function DiscoverContent() {
                   type="button"
                   disabled={(filters.page ?? 1) <= 1}
                   className="rounded-md border border-mist px-3 py-1.5 text-[0.8125rem] disabled:opacity-40"
-                  onClick={() => setFilters((f) => ({ ...f, page: Math.max(1, (f.page ?? 1) - 1) }))}
+                  onClick={() =>
+                    setFilters((f) => ({ ...f, page: Math.max(1, (f.page ?? 1) - 1) }))
+                  }
                 >
                   Previous
                 </button>

@@ -5,9 +5,7 @@ export class InitUsersAndAudit1734960000000 implements MigrationInterface {
 
   async up(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.query(`CREATE EXTENSION IF NOT EXISTS citext`);
-    await queryRunner.query(
-      `CREATE TYPE "user_role" AS ENUM ('admin', 'editor', 'reviewer')`,
-    );
+    await queryRunner.query(`CREATE TYPE "user_role" AS ENUM ('admin', 'editor', 'reviewer')`);
     await queryRunner.query(`
       CREATE TABLE "users" (
         "id" uuid NOT NULL DEFAULT gen_random_uuid(),
@@ -48,9 +46,7 @@ export class InitUsersAndAudit1734960000000 implements MigrationInterface {
         CONSTRAINT "sessions_pkey" PRIMARY KEY ("sid")
       )
     `);
-    await queryRunner.query(
-      `CREATE INDEX "IDX_sessions_expire" ON "sessions" ("expire")`,
-    );
+    await queryRunner.query(`CREATE INDEX "IDX_sessions_expire" ON "sessions" ("expire")`);
   }
 
   async down(queryRunner: QueryRunner): Promise<void> {

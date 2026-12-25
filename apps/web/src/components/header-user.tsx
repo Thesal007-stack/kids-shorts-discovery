@@ -29,8 +29,7 @@ export function HeaderUser() {
   return (
     <div className="flex items-center gap-4">
       <span className="text-[0.8125rem] text-ink-muted">
-        {user.email}{' '}
-        <span className="rounded bg-reel px-1.5 py-0.5 text-ink">{user.role}</span>
+        {user.email} <span className="rounded bg-reel px-1.5 py-0.5 text-ink">{user.role}</span>
       </span>
       <button
         type="button"

@@ -14,7 +14,11 @@ export class AppHttpException extends HttpException {
     code?: ApiErrorCode | string,
     details?: Record<string, unknown>,
   ) {
-    const body: AppErrorBody = { message, ...(code ? { code } : {}), ...(details ? { details } : {}) };
+    const body: AppErrorBody = {
+      message,
+      ...(code ? { code } : {}),
+      ...(details ? { details } : {}),
+    };
     super(body, status);
   }
 }

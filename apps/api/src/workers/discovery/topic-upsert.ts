@@ -1,9 +1,6 @@
 import { Topic } from '@kid-shorts/db';
 import type { TopicMetrics } from '@kid-shorts/shared';
-import {
-  canonicalizeTopicSourceUrl,
-  scoreTopic,
-} from '@kid-shorts/shared';
+import { canonicalizeTopicSourceUrl, scoreTopic } from '@kid-shorts/shared';
 import type { DataSource } from 'typeorm';
 import type { YoutubeDiscoveredVideo } from './youtube.client';
 import { videoToSourceUrl } from './youtube.client';

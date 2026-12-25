@@ -23,11 +23,7 @@ const VIDEOS_URL = 'https://www.googleapis.com/youtube/v3/videos';
 
 function buildSearchQueries(category?: string): string[] {
   const base = category?.trim() || 'animals';
-  return [
-    `kids ${base} learning`,
-    `preschool ${base} educational`,
-    `children ${base} short`,
-  ];
+  return [`kids ${base} learning`, `preschool ${base} educational`, `children ${base} short`];
 }
 
 export class YoutubeClient {
@@ -42,7 +38,10 @@ export class YoutubeClient {
   }
 
   async searchRegionalTopics(params: RegionalSearchParams): Promise<YoutubeDiscoveredVideo[]> {
-    const perQuery = Math.max(3, Math.ceil(params.maxResults / buildSearchQueries(params.category).length));
+    const perQuery = Math.max(
+      3,
+      Math.ceil(params.maxResults / buildSearchQueries(params.category).length),
+    );
     const videoIds = new Set<string>();
 
     for (const q of buildSearchQueries(params.category)) {
@@ -133,11 +132,7 @@ export class YoutubeClient {
       throw quotaExceededError();
     }
 
-    throw new YoutubeApiError(
-      `YouTube API error (${response.status})`,
-      response.status,
-      reason,
-    );
+    throw new YoutubeApiError(`YouTube API error (${response.status})`, response.status, reason);
   }
 }
 

@@ -16,10 +16,7 @@ export class TopicsController {
 
   @Post(':id/ignore')
   @Roles(UserRole.Admin, UserRole.Editor)
-  ignore(
-    @Param('id', ParseUUIDPipe) id: string,
-    @Body() body: IgnoreTopicDto,
-  ): Promise<TopicDto> {
+  ignore(@Param('id', ParseUUIDPipe) id: string, @Body() body: IgnoreTopicDto): Promise<TopicDto> {
     return this.topicsService.ignoreTopic(id, body.reason);
   }
 }

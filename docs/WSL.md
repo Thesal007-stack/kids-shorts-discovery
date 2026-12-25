@@ -16,12 +16,12 @@ chmod +x scripts/*.sh
 ./scripts/wsl-docker-full.sh
 ```
 
-| What | URL |
-| ---- | --- |
-| Admin UI (Docker) | http://localhost:4201 |
-| API | http://localhost:5000/api/v1/health |
-| Postgres (host tools) | `localhost:5433` |
-| Dev login | `editor@kid-shorts.local` / `DevPassword123!` |
+| What                  | URL                                           |
+| --------------------- | --------------------------------------------- |
+| Admin UI (Docker)     | http://localhost:4201                         |
+| API                   | http://localhost:5000/api/v1/health           |
+| Postgres (host tools) | `localhost:5433`                              |
+| Dev login             | `editor@kid-shorts.local` / `DevPassword123!` |
 
 Stop: `docker compose -f docker/docker-compose.yml down` (add `-f docker/docker-compose.minio-fallback.yml` if you used the fallback).
 
@@ -42,10 +42,10 @@ sudo apt update && sudo apt upgrade -y
 
 3. **Where to put the repo**
 
-| Location | Pros | Cons |
-| -------- | ---- | ---- |
-| `~/projects/kid-shorts-discovery` (clone inside Linux) | Fast `node_modules`, best for `pnpm dev` | Separate copy from Windows path |
-| `/mnt/d/researching/kid-shorts-discovery` | Same files as Windows / Cursor on `D:` | Slower installs; occasional file-watch quirks |
+| Location                                               | Pros                                     | Cons                                          |
+| ------------------------------------------------------ | ---------------------------------------- | --------------------------------------------- |
+| `~/projects/kid-shorts-discovery` (clone inside Linux) | Fast `node_modules`, best for `pnpm dev` | Separate copy from Windows path               |
+| `/mnt/d/researching/kid-shorts-discovery`              | Same files as Windows / Cursor on `D:`   | Slower installs; occasional file-watch quirks |
 
 For daily dev, prefer a Linux home directory clone:
 
@@ -126,11 +126,11 @@ docker compose -f docker/docker-compose.yml -f docker/docker-compose.minio-fallb
 
 Wait until healthy, then open from **Windows or WSL browser**:
 
-| Service | URL |
-| ------- | --- |
-| Web | http://localhost:4201 (Docker; use 4200 for `pnpm dev` on the host) |
-| API health | http://localhost:5000/api/v1/health |
-| MinIO console | http://localhost:9001 (user `minio`, password `minio12345`) |
+| Service       | URL                                                                 |
+| ------------- | ------------------------------------------------------------------- |
+| Web           | http://localhost:4201 (Docker; use 4200 for `pnpm dev` on the host) |
+| API health    | http://localhost:5000/api/v1/health                                 |
+| MinIO console | http://localhost:9001 (user `minio`, password `minio12345`)         |
 
 Logs:
 
@@ -226,20 +226,20 @@ chmod +x scripts/wsl-*.sh
 
 ## 5. Troubleshooting
 
-| Issue | What to try |
-| ----- | ----------- |
-| `docker: command not found` in WSL | Enable WSL integration in Docker Desktop, or install `docker.io` in Ubuntu. |
-| Port already in use (5432, 5000, …) | Stop Windows Postgres or other stacks; `pnpm run docker:down`. |
-| `pnpm: command not found` | Full Docker: use `./scripts/wsl-docker-full.sh` (no pnpm). Hybrid dev: `sudo corepack enable && corepack prepare pnpm@9.15.0 --activate`, or `npm run install:deps` once, then `node_modules/.bin/pnpm`. |
-| API exits: `DATABASE_URL is required` | Export vars from `.env` or run API via Compose. |
-| Slow `pnpm install` on `/mnt/d/...` | Clone or copy project under `~/projects`. |
-| API container fails on migrations | `docker compose -f docker/docker-compose.yml logs api`; ensure Postgres is healthy. |
-| `pull access denied for minio/minio` | Official images were **removed from Docker Hub**; compose uses `quay.io/minio/...`. Run `./scripts/wsl-docker-full.sh` (auto-fallback) or: `docker compose -f docker/docker-compose.yml -f docker/docker-compose.minio-fallback.yml up -d --build` |
-| `quay.io` MinIO returns 401 | Use the **minio-fallback** compose file above (`elestio/minio` + `aws-cli` for bucket init). |
-| `Bind for 0.0.0.0:5432 failed: port is already allocated` | Compose now uses host **5433** for Postgres. Run `docker compose ... down` then `up` again so the old `5432` mapping is recreated. Hybrid dev: `DATABASE_URL=...@localhost:5433/...` |
-| `bind` / port error on **4200** | Docker web uses host **4201** so local Next on 4200 can run together. Open http://localhost:4201 for the container UI. |
-| Cookie login fails from browser | `WEB_ORIGIN` must match the URL you use (`4201` for Docker web, `4200` for host `pnpm dev`). |
-| `exec /docker-entrypoint-api.sh: no such file` | CRLF line endings: `sudo apt install dos2unix && dos2unix docker/docker-entrypoint-api.sh` (repo `.gitattributes` forces LF for `*.sh`). |
+| Issue                                                     | What to try                                                                                                                                                                                                                                        |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `docker: command not found` in WSL                        | Enable WSL integration in Docker Desktop, or install `docker.io` in Ubuntu.                                                                                                                                                                        |
+| Port already in use (5432, 5000, …)                       | Stop Windows Postgres or other stacks; `pnpm run docker:down`.                                                                                                                                                                                     |
+| `pnpm: command not found`                                 | Full Docker: use `./scripts/wsl-docker-full.sh` (no pnpm). Hybrid dev: `sudo corepack enable && corepack prepare pnpm@9.15.0 --activate`, or `npm run install:deps` once, then `node_modules/.bin/pnpm`.                                           |
+| API exits: `DATABASE_URL is required`                     | Export vars from `.env` or run API via Compose.                                                                                                                                                                                                    |
+| Slow `pnpm install` on `/mnt/d/...`                       | Clone or copy project under `~/projects`.                                                                                                                                                                                                          |
+| API container fails on migrations                         | `docker compose -f docker/docker-compose.yml logs api`; ensure Postgres is healthy.                                                                                                                                                                |
+| `pull access denied for minio/minio`                      | Official images were **removed from Docker Hub**; compose uses `quay.io/minio/...`. Run `./scripts/wsl-docker-full.sh` (auto-fallback) or: `docker compose -f docker/docker-compose.yml -f docker/docker-compose.minio-fallback.yml up -d --build` |
+| `quay.io` MinIO returns 401                               | Use the **minio-fallback** compose file above (`elestio/minio` + `aws-cli` for bucket init).                                                                                                                                                       |
+| `Bind for 0.0.0.0:5432 failed: port is already allocated` | Compose now uses host **5433** for Postgres. Run `docker compose ... down` then `up` again so the old `5432` mapping is recreated. Hybrid dev: `DATABASE_URL=...@localhost:5433/...`                                                               |
+| `bind` / port error on **4200**                           | Docker web uses host **4201** so local Next on 4200 can run together. Open http://localhost:4201 for the container UI.                                                                                                                             |
+| Cookie login fails from browser                           | `WEB_ORIGIN` must match the URL you use (`4201` for Docker web, `4200` for host `pnpm dev`).                                                                                                                                                       |
+| `exec /docker-entrypoint-api.sh: no such file`            | CRLF line endings: `sudo apt install dos2unix && dos2unix docker/docker-entrypoint-api.sh` (repo `.gitattributes` forces LF for `*.sh`).                                                                                                           |
 
 ---
 

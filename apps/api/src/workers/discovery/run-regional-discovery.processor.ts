@@ -7,11 +7,7 @@ import type { RunRegionalDiscoveryJobPayload } from '../../queue/discovery-queue
 import { DiscoveryJob } from '../queues';
 import { upsertDiscoveredTopic } from './topic-upsert';
 import { YoutubeClient } from './youtube.client';
-import {
-  mapYoutubeFailure,
-  YoutubeApiError,
-  YoutubeConfigError,
-} from './youtube.errors';
+import { mapYoutubeFailure, YoutubeApiError, YoutubeConfigError } from './youtube.errors';
 
 export function createRunRegionalDiscoveryProcessor(dataSource: DataSource) {
   return async (job: Job<RunRegionalDiscoveryJobPayload>): Promise<void> => {

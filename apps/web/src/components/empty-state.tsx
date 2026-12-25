@@ -13,7 +13,14 @@ export function EmptyState({ title, description, action }: EmptyStateProps) {
         className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-reel text-tide"
         aria-hidden
       >
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <svg
+          width="28"
+          height="28"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+        >
           <circle cx="12" cy="12" r="10" />
           <path d="M8 15s1.5-2 4-2 4 2 4 2" />
           <line x1="9" y1="9" x2="9.01" y2="9" />
