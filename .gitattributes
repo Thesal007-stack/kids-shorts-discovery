@@ -1,0 +1,4 @@
+* text=auto
+*.sh text eol=lf
+docker/docker-entrypoint-api.sh text eol=lf
+docker/docker-entrypoint-worker.sh text eol=lf

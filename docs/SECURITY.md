@@ -25,6 +25,8 @@ Internal admin platform handling OAuth tokens, licensed media, and children-dire
 
 **Recommended:** email + password with **HTTP-only session cookie** (`SameSite=Lax`, `Secure` in production).
 
+**Implementation (MVP):** Postgres-backed sessions via `connect-pg-simple` table `sessions`; cookie name `kid_shorts.sid`; 7-day rolling `maxAge`. Login regenerates session id after password check.
+
 **Alternative:** JWT access token (15m) + refresh token (HTTP-only cookie, 7d).
 
 ### 2.2 Password storage

@@ -1,0 +1,9 @@
+# Optional: map Postgres to host 5432 when nothing else uses that port.
+# docker compose -f docker/docker-compose.yml -f docker/docker-compose.ports-alt.yml up -d
+
+name: kid-shorts
+
+services:
+  postgres:
+    ports:
+      - '5432:5432'

@@ -1,5 +1,11 @@
+import { AuditEvent } from '@kid-shorts/db';
 import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { AuditService } from './audit.service';
 
-/** Append-only audit events — TASKS 1.3 / 1.4 */
-@Module({})
+@Module({
+  imports: [TypeOrmModule.forFeature([AuditEvent])],
+  providers: [AuditService],
+  exports: [AuditService],
+})
 export class AuditModule {}

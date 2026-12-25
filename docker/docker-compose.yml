@@ -8,7 +8,8 @@ services:
       POSTGRES_PASSWORD: kid_shorts
       POSTGRES_DB: kid_shorts
     ports:
-      - '5432:5432'
+      # Host 5433 avoids conflict with PostgreSQL often already on 5432 (Windows / WSL).
+      - '5433:5432'
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -29,7 +30,8 @@ services:
       retries: 10
 
   minio:
-    image: minio/minio:RELEASE.2024-12-18T13-15-44Z
+    # minio/minio was removed from Docker Hub — use MinIO's quay.io registry (same tags).
+    image: quay.io/minio/minio:RELEASE.2024-12-18T13-15-44Z
     command: server /data --console-address ':9001'
     environment:
       MINIO_ROOT_USER: minio
@@ -41,7 +43,7 @@ services:
       - minio_data:/data
 
   minio-init:
-    image: minio/mc:RELEASE.2024-11-21T17-21-54Z
+    image: quay.io/minio/mc:RELEASE.2024-11-21T17-21-54Z
     depends_on:
       minio:
         condition: service_started
@@ -61,7 +63,8 @@ services:
       API_PORT: '5000'
       DATABASE_URL: postgresql://kid_shorts:kid_shorts@postgres:5432/kid_shorts
       REDIS_URL: redis://redis:6379
-      WEB_ORIGIN: http://localhost:4200
+      # Match host port for web below (4201 avoids clash with local `next dev` on 4200).
+      WEB_ORIGIN: http://localhost:4201
       SESSION_SECRET: change-me-min-32-chars-random-string
       OAUTH_TOKEN_ENCRYPTION_KEY: change-me-32-byte-hex-or-base64-key
       S3_ENDPOINT: http://minio:9000
@@ -94,6 +97,7 @@ services:
     build:
       context: ..
       dockerfile: docker/Dockerfile.api
+    entrypoint: ['/docker-entrypoint-worker.sh']
     command: ['node', 'dist/worker.js']
     environment:
       KID_SHORTS_ENV: docker
@@ -122,7 +126,7 @@ services:
       args:
         NEXT_PUBLIC_API_URL: http://localhost:5000/api/v1
     ports:
-      - '4200:4200'
+      - '4201:4200'
     environment:
       HOSTNAME: 0.0.0.0
       PORT: '4200'

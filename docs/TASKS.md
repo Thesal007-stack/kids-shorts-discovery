@@ -23,16 +23,16 @@ Executable backlog aligned with `PRD.md`. Check boxes as completed. **Phase 1 pr
 
 ### 1.3 Database and auth
 
-- [ ] TypeORM setup + initial migration (`users`, `audit_events` minimum)
-- [ ] Implement roles: admin, editor, reviewer
-- [ ] Login/session or JWT (document in SECURITY.md later)
-- [ ] Seed dev users
+- [x] TypeORM setup + initial migration (`users`, `audit_events` minimum)
+- [x] Implement roles: admin, editor, reviewer
+- [x] Login/session or JWT (document in SECURITY.md later)
+- [x] Seed dev users
 
 ### 1.4 API skeleton
 
-- [ ] NestJS bootstrap, global validation, exception filter
-- [ ] `GET /health` (DB + Redis)
-- [ ] Audit helper: `recordAudit(actor, entity, action, payload)`
+- [x] NestJS bootstrap, global validation, exception filter
+- [x] `GET /health` (DB + Redis)
+- [x] Audit helper: `recordAudit(actor, entity, action, payload)`
 
 **Week 1 done when:** operator can log in, API and DB run under Compose, empty admin shell loads.
 
@@ -42,22 +42,22 @@ Executable backlog aligned with `PRD.md`. Check boxes as completed. **Phase 1 pr
 
 ### 2.1 Data model
 
-- [ ] Migrations: `topics`, `discovery_runs`, `assets`
-- [ ] Partial unique index or service dedupe on `topics.source_url`
-- [ ] Entities + shared DTOs
+- [x] Migrations: `topics`, `discovery_runs`, `assets`
+- [x] Partial unique index or service dedupe on `topics.source_url`
+- [x] Entities + shared DTOs
 
 ### 2.2 YouTube discovery
 
-- [ ] `POST /discoveries/run` → BullMQ `discovery` queue
-- [ ] Worker: regional/language/category filters (US, GB, CA, AU, JP, KR)
-- [ ] Persist score + metrics JSON; handle quota errors gracefully
-- [ ] `GET /topics` with filters, sort by score/date
+- [x] `POST /discoveries/run` → BullMQ `discovery` queue
+- [x] Worker: regional/language/category filters (US, GB, CA, AU, JP, KR)
+- [x] Persist score + metrics JSON; handle quota errors gracefully
+- [x] `GET /topics` with filters, sort by score/date
 
 ### 2.3 Web — discovery UI
 
-- [ ] Discovery run form + job status poll
-- [ ] Topic list with filters; action “Create project from topic”
-- [ ] Ignore/hide topic (sets `ignored_at`)
+- [x] Discovery run form + job status poll
+- [x] Topic list with filters; action “Create project from topic”
+- [x] Ignore/hide topic (sets `ignored_at`)
 
 ### 2.4 Licensed footage + rights
 
